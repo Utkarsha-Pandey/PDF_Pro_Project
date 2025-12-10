@@ -1,0 +1,50 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# VS Code
+.vscode/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# User and device specific files (common on Windows / Android dev)
+*.ini
+*.keystore
+adbkey
+adbkey.pub
+*.pub
+*.log
+*.img
+*.history
+.bash_history
+
+# OneDrive and temp
+~$*
+*.tmp
+
+# Python distribution/build
+build/
+dist/
+*.egg-info/
+
+# Common database / index files
+*.sqlite
+*.db
+*.index
+*.faiss
+
+# Secrets
+*.pem
+*.key
+
+# Backup git (if you follow the recommended steps)
+.git_backup/
