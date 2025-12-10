@@ -45,6 +45,8 @@ dist/
 # Secrets
 *.pem
 *.key
+.env
+.env.local
 
 # Backup git (if you follow the recommended steps)
 .git_backup/

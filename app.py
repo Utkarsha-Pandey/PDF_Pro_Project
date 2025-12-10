@@ -1,6 +1,10 @@
 import streamlit as st
 from youtube_transcript_api import YouTubeTranscriptApi
 import google.generativeai as genai
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 st.set_page_config(page_title="YouTube Summarizer", page_icon="🎬")
 
@@ -48,8 +52,11 @@ st.write("Built with Google Gemini & Streamlit")
 
 with st.sidebar:
     st.header("Settings")
-    api_key = st.text_input("Enter Google Gemini API Key:", type="password")
-    st.markdown("[Get a Free Key Here](https://aistudio.google.com/app/apikey)")
+    
+    default_api_key = os.getenv("GOOGLE_API_KEY") if os.getenv("GOOGLE_API_KEY") else ""
+    
+    api_key = st.text_input("Enter Google Gemini API Key:", value=default_api_key, type="password")
+    
 
 youtube_link = st.text_input("Paste YouTube Video Link:")
 
@@ -72,5 +79,6 @@ if st.button("Get Summary"):
             if transcript_text:
                 summary = generate_summary(transcript_text, api_key)
                 
-                st.markdown("### Detailed Summary:")
-                st.write(summary)
+                if summary:
+                    st.markdown("### Detailed Summary:")
+                    st.write(summary)
